@@ -32,7 +32,8 @@ class CheckPointAdapter(
         val item = items[position]
         holder.name.text = item.displayName
         holder.time.text = item.timeText
-        holder.detail.text = "检查之前 ${item.lookbackMinutes} 分钟内的全部考勤与签到"
+        val frequency = if (item.repeatMode == RepeatMode.WORKDAYS) "工作日（含节假日与调休）" else "每天"
+        holder.detail.text = "$frequency · 检查之前 ${item.lookbackMinutes} 分钟内的全部考勤与签到"
         holder.enabled.setOnCheckedChangeListener(null)
         holder.enabled.isChecked = item.enabled
         holder.enabled.setOnCheckedChangeListener { _, checked -> onToggle(item, checked) }

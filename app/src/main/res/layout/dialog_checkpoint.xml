@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="每天检查时间"
+            android:text="检查时间"
             android:textColor="@color/text"
             android:textStyle="bold" />
 
@@ -37,6 +37,43 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:timePickerMode="spinner" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="重复方式"
+            android:textColor="@color/text"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/repeatModeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/repeatDaily"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:checked="true"
+                android:text="每天"
+                android:textColor="@color/text" />
+
+            <RadioButton
+                android:id="@+id/repeatWorkdays"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="工作日（周一至周五，去除节假日）"
+                android:textColor="@color/text" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="工作日模式会跳过中国大陆法定节假日，调休补班的周末正常检查；节假日安排会联网自动更新。"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"

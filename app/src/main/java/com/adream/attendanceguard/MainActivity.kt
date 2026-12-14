@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.TimePicker
 import android.widget.Toast
@@ -101,9 +102,13 @@ class MainActivity : AppCompatActivity() {
         val nameInput = view.findViewById<EditText>(R.id.checkpointName)
         val lookbackInput = view.findViewById<EditText>(R.id.lookbackMinutes)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
+        val repeatModeGroup = view.findViewById<RadioGroup>(R.id.repeatModeGroup)
         timePicker.setIs24HourView(true)
         timePicker.hour = existing?.hour ?: 8
         timePicker.minute = existing?.minute ?: 50
+        repeatModeGroup.check(
+            if (existing?.repeatMode == RepeatMode.WORKDAYS) R.id.repeatWorkdays else R.id.repeatDaily,
+        )
         nameInput.setText(existing?.name.orEmpty())
         lookbackInput.setText((existing?.lookbackMinutes ?: 30).toString())
 
@@ -126,6 +131,11 @@ class MainActivity : AppCompatActivity() {
                     hour = timePicker.hour,
                     minute = timePicker.minute,
                     lookbackMinutes = lookback,
+                    repeatMode = if (repeatModeGroup.checkedRadioButtonId == R.id.repeatWorkdays) {
+                        RepeatMode.WORKDAYS
+                    } else {
+                        RepeatMode.DAILY
+                    },
                     enabled = existing?.enabled ?: true,
                 )
                 store.upsert(checkPoint)

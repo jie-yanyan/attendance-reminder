@@ -30,7 +30,16 @@ object AlarmScheduler {
             cancel(context, checkPoint.id)
             return
         }
-        val triggerAt = ScheduleTime.nextTrigger(checkPoint.hour, checkPoint.minute)
+        val workdayCalendar = if (checkPoint.repeatMode == RepeatMode.WORKDAYS) {
+            HolidayCalendarStore(context).current()
+        } else {
+            null
+        }
+        val triggerAt = ScheduleTime.nextTrigger(
+            hour = checkPoint.hour,
+            minute = checkPoint.minute,
+            shouldRun = { date -> workdayCalendar?.isWorkday(date) ?: true },
+        )
         val intent = Intent(context, CheckAlarmReceiver::class.java).apply {
             action = ACTION_CHECK
             data = Uri.parse("attendanceguard://checkpoint/${checkPoint.id}/daily")
